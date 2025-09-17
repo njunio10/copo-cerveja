@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,600&display=swap');
+
+:root {
+  --border-color: #8B4513;
+  --fill-color: #DAA520;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #2F1B14;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+h1 { margin: 10px 0 0; }
+h3 { font-weight: 400; margin: 10px 0; }
+
+.cup {
+  background-color: #2F1B14;
+  border: 4px solid var(--border-color);
+  color: var(--border-color);
+  border-radius: 0 0 40px 40px;
+  height: 330px;
+  width: 150px;
+  margin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cup.cup-small {
+  height: 95px;
+  width: 50px;
+  border-radius: 0 0 15px 15px;
+  background-color: rgba(47, 27, 20, 0.9);
+  cursor: pointer;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 5px;
+  transition: 0.3s ease;
+}
+
+.cup.cup-small.full {
+  background-color: var(--fill-color);
+  color: #fff;
+}
+
+.cups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+}
+
+.remained {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  transition: 0.3s ease;
+}
+
+.remained span { font-size: 20px; font-weight: bold; }
+.remained small { font-size: 12px; }
+
+.percentage {
+  background: linear-gradient(to bottom, #FFF8DC 0%, #FFF8DC 15%, var(--fill-color) 15%, var(--fill-color) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 30px;
+  height: 0;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.percentage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.8) 2px, transparent 2px),
+    radial-gradient(circle at 40% 20%, rgba(255,255,255,0.6) 1px, transparent 1px),
+    radial-gradient(circle at 60% 80%, rgba(255,255,255,0.7) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 20px 20px, 15px 15px, 25px 25px, 18px 18px;
+  animation: foam 3s ease-in-out infinite;
+}
+
+@keyframes foam {
+  0%, 100% { 
+    transform: translateX(-5px) scale(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateX(5px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.text { text-align: center; margin: 0 0 5px; }
